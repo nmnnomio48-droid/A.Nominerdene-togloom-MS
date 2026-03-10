@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lab7 shoo</title>
+    <style>
+       body {
+    margin: 0;
+    height: 100vb;
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    justify-content: center; 
+    background-color: hsl(176, 93%, 58%); 
+    font-family: sans-serif;
+}
+
+.main {
+    display: flex;
+    gap: 50px; 
+    transform: scale(1.5); 
+}
+
+.box {
+    border: 2px solid #ccc; 
+    background-color: rgb(41, 168, 247);
+    padding: 20px;
+    text-align: center;
+    border-radius: 15px; 
+    width: 250px;
+    height: 250px;
+}
+
+img {
+    width: 150px; 
+    height: 150px;
+}
+    </style>
+</head>
+<body>
+   
+
+    <div class="main">
+         
+        <div class="box">
+            <h3>Тоглогч 1</h3>
+            <img src="shoo1.png" id="img1" />
+            <p>onoo: <span id="shoo1txt">0</span></p>
+            <button id="shoo1btn">Шоо хаях</button>
+        </div>
+        <h2 id="result" style="color: rgb(214, 61, 135); text-align: center;"></h2>
+    <a href="lab7.html">Санамсаргүй тоо</a>
+
+        <div class="box">
+            <h3>Тоглогч 2</h3>
+            <img src="shoo1.png" id="img2" />
+            <p>onoo: <span id="shoo2txt">0</span></p>
+            <button id="shoo2btn" onclick="shoo2btnClick()">Шоо хаях</button>
+        </div>
+    </div>
+    <script>
+        let btn1 = document.getElementById("shoo1btn");
+        let btn2 = document.getElementById("shoo2btn");
+        let zurag1 = document.getElementById("img1");
+        let zurag2 = document.getElementById("img2");
+        let txt1 = document.getElementById("shoo1txt");
+        let txt2 = document.getElementById("shoo2txt");
+        
+        let sum1 = Number(localStorage.getItem("shoo1")) || 0;
+        let sum2 = Number(localStorage.getItem("shoo2")) || 0;
+        let count1 = 0;
+        let count2 = 0;
+
+        txt1.innerHTML = sum1;
+        txt2.innerHTML = sum2;
+
+        function checkWinner() {
+    
+    if (count1 === 5 && count2 === 5) {
+        let resultTxt = document.getElementById("result");
+        
+        if (sum1 > sum2) {
+            resultTxt.innerHTML = " Тоглогч 1 яллаа!";
+        } else if (sum2 > sum1) {
+            resultTxt.innerHTML = " Тоглогч 2 яллаа!";
+        } else {
+            resultTxt.innerHTML = "Тэнцлээ!";
+        }
+    }
+}btn1.addEventListener("click", function(){
+    if (count1 < 5){
+        let randomToo = Math.floor(Math.random() * 6) + 1;
+        sum1 += randomToo;
+        count1++;
+        
+        localStorage.setItem("shoo1", sum1);
+        zurag1.src = "shoo" + randomToo + ".png";
+        txt1.innerHTML = sum1;
+
+        checkWinner(); 
+    } else {
+        btn1.style.display = "none";
+    }
+});
+
+function shoo2btnClick(){
+    if (count2 < 5){
+        let randomToo = Math.floor(Math.random() * 6) + 1;
+        sum2 += randomToo;
+        count2++;
+
+        localStorage.setItem("shoo2", sum2);
+        zurag2.src = "shoo" + randomToo + ".png"; 
+        txt2.innerHTML = sum2;
+
+        checkWinner(); 
+    } else {
+        btn2.style.display = "none";
+    }
+}
+    </script>
+</body>
+</html>
